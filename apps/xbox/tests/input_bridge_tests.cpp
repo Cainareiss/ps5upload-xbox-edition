@@ -59,6 +59,21 @@ int main()
     queue.begin(true);
     queue.push(parsed);
     ps5upload::xbox::media::VideoUnit video;
-    assert(queue.pop_video(video));
-    assert(video.engine_time_us == 42 && video.bytes.size() == 2);
+    assert(!queue.pop_video(video));
+    using namespace ps5upload::xbox::session;
+    for (bool hevc : {false, true})
+    {
+        queue.begin(hevc);
+        const std::uint8_t header[] = {0, 0, 1, 0x67};
+        const std::uint8_t key[] = {0, 0, 0, 1, static_cast<std::uint8_t>(hevc ? 38 : 0x65)};
+        queue.push({PacketKind::video_header, header, sizeof header});
+        queue.push({PacketKind::timed_video, key, sizeof key, 0, 42});
+        assert(queue.pop_video(video) && video.engine_time_us == 42);
+        assert(video.bytes.size() == sizeof header + sizeof key && video.bytes[3] == header[3]);
+        for (int i = 0; i < 4; ++i)
+            queue.push(parsed);
+        assert(queue.needs_keyframe() && !queue.pop_video(video));
+        queue.push({PacketKind::video, key, sizeof key});
+        assert(queue.pop_video(video) && !queue.needs_keyframe());
+    }
 }

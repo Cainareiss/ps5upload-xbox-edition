@@ -16,8 +16,8 @@ struct JoinRequest
     std::string code;
     std::string name;
     std::string version = "0.1.0";
-    bool hevc = true;
-    bool main10 = true;
+    bool hevc = false;
+    bool main10 = false;
 };
 
 // Produces the same guest hello shape as PS5Upload Play for a direct, code-based join.

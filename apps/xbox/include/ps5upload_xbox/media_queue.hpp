@@ -34,6 +34,7 @@ class Queue
   private:
     bool hevc_ = false, needs_keyframe_ = true;
     std::deque<VideoUnit> video_;
+    std::vector<std::uint8_t> video_header_;
     std::deque<std::pair<std::uint16_t, std::vector<std::uint8_t>>> audio_;
     std::size_t dropped_video_ = 0;
 };

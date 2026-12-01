@@ -89,8 +89,6 @@ void RoomSession::OnMessage(MessageWebSocket const &, MessageWebSocketMessageRec
     std::vector<uint8_t> bytes(reader.UnconsumedBufferLength());
     reader.ReadBytes(bytes);
     const auto packet = ps5upload::xbox::session::parse_media_packet(bytes.data(), bytes.size());
-    if (packet.kind == ps5upload::xbox::session::PacketKind::video_header)
-        media_.begin(false); // The decoder refines codec after parsing its parameter sets.
     media_.push(packet);
 }
 
