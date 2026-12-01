@@ -24,6 +24,7 @@ com o PS5Upload upstream.
 | `include/` e `src/` | Código portátil de controle e vibração. |
 | `tests/` | Testes de mapeamento executáveis fora do Xbox. |
 | `uwp/` | Adaptadores específicos de UWP/Xbox; exigem Visual Studio no Windows. |
+| `docs/ARCHITECTURE.md` | Fluxo de mídia, entrada e etapas do port. |
 
 ## Validar o núcleo
 
