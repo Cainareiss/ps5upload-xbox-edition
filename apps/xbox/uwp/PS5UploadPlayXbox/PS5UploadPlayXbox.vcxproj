@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals"><ProjectGuid>{9AF620E4-8EBC-4DD7-B33D-1E1D66E34216}</ProjectGuid><RootNamespace>PS5UploadPlayXbox</RootNamespace><DefaultLanguage>pt-BR</DefaultLanguage></PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType><UseDebugLibraries>false</UseDebugLibraries><PlatformToolset>v143</PlatformToolset><UseWinRT>true</UseWinRT><ApplicationType>Windows Store</ApplicationType><ApplicationTypeRevision>10.0</ApplicationTypeRevision>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup><WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion><AppxPackage>true</AppxPackage><AppxBundle>Never</AppxBundle><GenerateAppxPackageOnBuild>true</GenerateAppxPackageOnBuild></PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'"><ClCompile><LanguageStandard>stdcpp20</LanguageStandard><WarningLevel>Level4</WarningLevel><TreatWarningAsError>true</TreatWarningAsError><AdditionalIncludeDirectories>..\..\include;..\..\..\play\src\core;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories></ClCompile></ItemDefinitionGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml" /><Page Include="MainPage.xaml" />
+    <ClCompile Include="App.xaml.cpp" /><ClCompile Include="MainPage.xaml.cpp" /><ClCompile Include="GamepadAdapter.cpp" /><ClCompile Include="RoomSession.cpp" />
+    <ClCompile Include="..\..\src\input_bridge.cpp" /><ClCompile Include="..\..\src\session_protocol.cpp" /><ClCompile Include="..\..\src\media_queue.cpp" />
+    <ClInclude Include="App.xaml.h" /><ClInclude Include="MainPage.xaml.h" /><ClInclude Include="GamepadAdapter.h" /><ClInclude Include="RoomSession.h" /><ClInclude Include="pch.h" />
+    <AppxManifest Include="Package.appxmanifest" />
+    <Image Include="Assets\StoreLogo.png" /><Image Include="Assets\Square150x150Logo.png" /><Image Include="Assets\Square44x44Logo.png" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

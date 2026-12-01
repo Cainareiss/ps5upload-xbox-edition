@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+         xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+         IgnorableNamespaces="uap">
+  <Identity Name="PS5UploadPlayXbox" Publisher="CN=Cainareiss" Version="0.1.0.0" />
+  <Properties><DisplayName>PS5Upload Play Xbox</DisplayName><PublisherDisplayName>Cainã Reis</PublisherDisplayName><Logo>Assets\\StoreLogo.png</Logo></Properties>
+  <Resources><Resource Language="pt-BR" /></Resources>
+  <Applications><Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="PS5UploadPlayXbox.App"><uap:VisualElements DisplayName="PS5Upload Play Xbox" Description="Cliente Play Room para Xbox" BackgroundColor="transparent" Square150x150Logo="Assets\\Square150x150Logo.png" Square44x44Logo="Assets\\Square44x44Logo.png" /></Application></Applications>
+  <Capabilities><Capability Name="internetClient" /><Capability Name="privateNetworkClientServer" /></Capabilities>
+</Package>

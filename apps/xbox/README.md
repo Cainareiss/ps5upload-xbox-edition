@@ -42,6 +42,21 @@ ctest --test-dir build/xbox-core --output-on-failure
 4. Sessão: assento de jogador, reconexão e retorno de vibração em hardware.
 5. Empacotamento: MSIX para instalação via Xbox Device Portal em Developer Mode.
 
+## Projeto UWP e pacote para Xbox
+
+`uwp/PS5UploadPlayXbox/PS5UploadPlayXbox.vcxproj` contém a primeira tela 10-foot, a sessão
+WebSocket direta (`/api/join/ws`), envio dos frames do controle e recepção de mídia. Em um PC com
+Windows, Visual Studio 2022, a carga **Desenvolvimento para a Plataforma Universal do Windows** e
+o SDK do Windows instalados, execute:
+
+```powershell
+pwsh apps/xbox/uwp/build-msix.ps1
+```
+
+O pacote aparecerá em `AppPackages/` e poderá ser instalado no Xbox pelo Device Portal. A sessão
+de rede já funciona como base de integração; o decodificador Media Foundation e o áudio Opus ainda
+precisam ser conectados antes de considerar o pacote jogável.
+
 ## Licença
 
 Este fork permanece sob GPL-3.0-or-later. O código de Remote Play herdado pelo projeto tem as
